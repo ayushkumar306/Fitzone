@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZONE — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B9FF66',
+        'on-primary': '#102000',
+        'primary-container': '#1E3700',
+        'on-primary-container': '#D2FF9C',
+        'secondary': '#2F3130',
+        'on-secondary': '#F5F5F5',
+        'surface': '#101211',
+        'on-surface': '#F5F5F5',
+        'surface-container-low': '#151715',
+        'surface-container': '#1B1D1B',
+        'on-surface-container': '#F5F5F5',
+        'surface-container-high': '#232623',
+        'surface-container-highest': '#2F3130',
+        'on-surface-variant': '#A1A1A1',
+        'outline': '#454746',
+        'outline-variant': '#2C2E2C',
+        'success': '#96D945',
+        'on-success': '#102000',
+        'warning': '#F59E0B',
+        'on-warning': '#1C1100',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Extra Condensed"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '74px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-md-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&amp;family=Red+Hat+Text:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-[260px] shrink-0 min-h-[1024px] flex-col justify-between bg-surface-container-low border-r border-outline-variant p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="../home/Home.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">bolt</span>
+          </span>
+          <div>
+            <span class="font-headline text-headline-md text-on-surface uppercase block leading-none">FITZONE</span>
+            <span class="font-label text-label-sm text-primary uppercase">Admin Console</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1.5">
+          <button type="button" data-tab="overview" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg text-left">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span>Overview</span>
+          </button>
+          <button type="button" data-tab="members" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]">group</span>
+            <span>Members</span>
+          </button>
+          <button type="button" data-tab="memberships" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]">card_membership</span>
+            <span>Memberships</span>
+          </button>
+          <button type="button" data-tab="plans" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]">sell</span>
+            <span>Plans</span>
+          </button>
+          <button type="button" data-tab="payments" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]">payments</span>
+            <span>Payments</span>
+          </button>
+          <button type="button" data-tab="messages" class="admin-nav flex items-center justify-between px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]">mail</span>
+              <span>Contact Messages</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <button type="button" data-tab="settings" class="admin-nav flex items-center gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <a href="../login/Login.html" class="flex items-center gap-3 px-4 py-3 rounded-md text-error hover:bg-error-container/30 font-body text-body-md transition-colors">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+        <span>Logout</span>
+      </a>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="border-b border-outline-variant bg-surface px-6 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="toggle-admin-sidebar" type="button" aria-label="Toggle admin menu" class="lg:hidden w-10 h-10 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 id="admin-page-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase">ADMIN OVERVIEW</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline font-body text-body-sm text-on-surface-variant">Indiranagar Flagship</span>
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 md:p-8 max-w-[1280px] w-full mx-auto">
+
+        <!-- TAB 1: Overview -->
+        <section id="tab-overview" class="admin-panel flex flex-col gap-8">
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Total Members</span>
+              <span class="font-headline text-display-md text-on-surface tabular-nums">2,418</span>
+              <span class="font-body text-body-sm text-primary">+84 this month</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Active Memberships</span>
+              <span class="font-headline text-display-md text-primary tabular-nums">1,942</span>
+              <span class="font-body text-body-sm text-on-surface-variant">80.3% retention rate</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Expired Memberships</span>
+              <span class="font-headline text-display-md text-error tabular-nums">186</span>
+              <span class="font-body text-body-sm text-on-surface-variant">42 due for follow-up</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Total Revenue</span>
+              <span class="font-headline text-display-md text-on-surface tabular-nums">₹14.8L</span>
+              <span class="font-body text-body-sm text-primary">+12.4% vs last month</span>
+            </div>
+          </div>
+
+          <!-- Revenue Chart & Membership Analytics -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface uppercase">MONTHLY REVENUE (₹ LAKHS)</h2>
+                <span class="font-mono text-mono-md text-primary">Jul – Dec 2026</span>
+              </div>
+              <div class="grid grid-cols-6 gap-4 items-end h-48 pt-4 border-b border-outline-variant pb-2">
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-surface-container-highest rounded-t-md" style="height: 55%"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">JUL</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-surface-container-highest rounded-t-md" style="height: 64%"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">AUG</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-surface-container-highest rounded-t-md" style="height: 72%"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">SEP</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-surface-container-highest rounded-t-md" style="height: 68%"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">OCT</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-surface-container-highest rounded-t-md" style="height: 85%"></div>
+                  <span class="font-label text-label-sm text-on-surface-variant">NOV</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] bg-primary rounded-t-md" style="height: 96%"></div>
+                  <span class="font-label text-label-sm text-primary">DEC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-5">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">PLAN DISTRIBUTION</h2>
+              <div class="flex flex-col gap-4">
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-on-surface">Half-Yearly (₹4,999)</span>
+                    <span class="font-mono text-primary tabular-nums">52%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-container-highest"><div class="h-full bg-primary rounded-full" style="width:52%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-on-surface">Yearly (₹8,999)</span>
+                    <span class="font-mono text-on-surface tabular-nums">31%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-container-highest"><div class="h-full bg-on-surface rounded-full" style="width:31%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-body text-body-sm mb-1">
+                    <span class="text-on-surface">Monthly (₹999)</span>
+                    <span class="font-mono text-on-surface-variant tabular-nums">17%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-surface-container-highest"><div class="h-full bg-on-surface-variant rounded-full" style="width:17%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Registrations & Recent Payments -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">RECENT REGISTRATIONS</h2>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-3 flex items-center justify-between">
+                  <div><p class="font-title text-title-md text-on-surface">Neha Sharma</p><p class="font-body text-body-sm text-on-surface-variant">neha.s@gmail.com</p></div>
+                  <span class="font-mono text-body-sm text-on-surface-variant">Today, 09:42</span>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <div><p class="font-title text-title-md text-on-surface">Karthik Rao</p><p class="font-body text-body-sm text-on-surface-variant">karthik.rao@outlook.com</p></div>
+                  <span class="font-mono text-body-sm text-on-surface-variant">Yesterday</span>
+                </div>
+              </div>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-md text-on-surface uppercase">RECENT PAYMENTS</h2>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-3 flex items-center justify-between">
+                  <div><p class="font-title text-title-md text-on-surface">Arjun Mehta</p><p class="font-mono text-body-sm text-on-surface-variant">pay_RZP948102</p></div>
+                  <span class="font-mono text-title-md text-primary tabular-nums">₹4,999</span>
+                </div>
+                <div class="py-3 flex items-center justify-between">
+                  <div><p class="font-title text-title-md text-on-surface">Priya Nair</p><p class="font-mono text-body-sm text-on-surface-variant">pay_RZP948011</p></div>
+                  <span class="font-mono text-title-md text-primary tabular-nums">₹8,999</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Members -->
+        <section id="tab-members" class="admin-panel hidden flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <input id="member-search" type="search" placeholder="Search members by name or email..." class="w-full sm:w-80 rounded bg-surface-container border border-outline px-4 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <select id="member-filter" class="rounded bg-surface-container border border-outline px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+          <div class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Member</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Plan</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="member-row" data-status="Active" data-name="arjun mehta">
+                  <td class="px-5 py-4"><p class="font-title text-title-md text-on-surface">Arjun Mehta</p><p class="font-body text-body-sm text-on-surface-variant">arjun.mehta@fitzone.in</p></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface">Half-Yearly</td>
+                  <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md uppercase">Active</span></td>
+                  <td class="px-5 py-4"><button type="button" class="text-primary font-label text-label-md uppercase hover:underline">View Details</button></td>
+                </tr>
+                <tr class="member-row" data-status="Expired" data-name="rohit verma">
+                  <td class="px-5 py-4"><p class="font-title text-title-md text-on-surface">Rohit Verma</p><p class="font-body text-body-sm text-on-surface-variant">rohit.v@gmail.com</p></td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface">Monthly</td>
+                  <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md uppercase">Expired</span></td>
+                  <td class="px-5 py-4"><button type="button" class="text-primary font-label text-label-md uppercase hover:underline">View Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 3: Memberships -->
+        <section id="tab-memberships" class="admin-panel hidden flex flex-col gap-6">
+          <div class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Member</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Plan</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Start Date</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Expiry Date</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-5 py-4 font-title text-title-md text-on-surface">Arjun Mehta</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface">Half-Yearly</td>
+                  <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">01 Sep 2026</td>
+                  <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">28 Feb 2027</td>
+                  <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md uppercase">Active</span></td>
+                  <td class="px-5 py-4 flex items-center gap-2">
+                    <button type="button" class="px-2.5 py-1 rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-sm uppercase">Suspend</button>
+                    <button type="button" class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-sm uppercase">Cancel</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 4: Plans Management -->
+        <section id="tab-plans" class="admin-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+            <div class="flex justify-between items-center"><h3 class="font-headline text-headline-md uppercase">Monthly</h3><span class="font-mono text-headline-md text-primary">₹999</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant">Duration: 1 Month</p>
+            <button type="button" class="mt-auto px-4 py-2.5 rounded-md bg-surface-container-high border border-outline text-on-surface font-label text-label-md uppercase hover:border-primary">Edit Price &amp; Benefits</button>
+          </div>
+          <div class="bg-surface-container border border-primary rounded-xl p-6 flex flex-col gap-4">
+            <div class="flex justify-between items-center"><h3 class="font-headline text-headline-md uppercase">Half-Yearly</h3><span class="font-mono text-headline-md text-primary">₹4,999</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant">Duration: 6 Months • Most Popular</p>
+            <button type="button" class="mt-auto px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md uppercase">Edit Price &amp; Benefits</button>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+            <div class="flex justify-between items-center"><h3 class="font-headline text-headline-md uppercase">Yearly</h3><span class="font-mono text-headline-md text-primary">₹8,999</span></div>
+            <p class="font-body text-body-sm text-on-surface-variant">Duration: 12 Months</p>
+            <button type="button" class="mt-auto px-4 py-2.5 rounded-md bg-surface-container-high border border-outline text-on-surface font-label text-label-md uppercase hover:border-primary">Edit Price &amp; Benefits</button>
+          </div>
+        </section>
+
+        <!-- TAB 5: Payments -->
+        <section id="tab-payments" class="admin-panel hidden flex flex-col gap-6">
+          <div class="w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Payment ID</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">User</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Plan</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Amount</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Status</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-variant uppercase">Date</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">pay_RZP948102</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface">Arjun Mehta</td>
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Half-Yearly</td>
+                  <td class="px-5 py-4 font-mono text-mono-md text-on-surface tabular-nums">₹4,999</td>
+                  <td class="px-5 py-4"><span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md uppercase">Captured</span></td>
+                  <td class="px-5 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">01 Sep 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 6 & 7: Messages & Settings -->
+        <section id="tab-messages" class="admin-panel hidden bg-surface-container border border-outline-variant rounded-xl p-6">
+          <h2 class="font-headline text-headline-md uppercase mb-4">INCOMING CONTACT MESSAGES (3)</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Corporate inquiry from TechPark Bengaluru regarding 25 annual passes.</p>
+        </section>
+
+        <section id="tab-settings" class="admin-panel hidden bg-surface-container border border-outline-variant rounded-xl p-6">
+          <h2 class="font-headline text-headline-md uppercase mb-4">CLUB &amp; RAZORPAY SETTINGS</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Razorpay Live Webhook connected • GST 18% inclusive pricing enabled.</p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const adminSidebar = document.getElementById('admin-sidebar');
+    document.getElementById('toggle-admin-sidebar')?.addEventListener('click', () => {
+      adminSidebar.classList.toggle('hidden');
+      adminSidebar.classList.toggle('flex');
+      adminSidebar.classList.toggle('fixed');
+      adminSidebar.classList.toggle('inset-y-0');
+      adminSidebar.classList.toggle('left-0');
+      adminSidebar.classList.toggle('z-50');
+    });
+
+    const titleMap = {
+      overview: 'ADMIN OVERVIEW',
+      members: 'MEMBER DIRECTORY',
+      memberships: 'MEMBERSHIP MANAGEMENT',
+      plans: 'PLANS MANAGEMENT',
+      payments: 'RAZORPAY TRANSACTIONS',
+      messages: 'CONTACT MESSAGES',
+      settings: 'CLUB SETTINGS'
+    };
+
+    document.querySelectorAll('.admin-nav').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + tab)?.classList.remove('hidden');
+        document.getElementById('admin-page-title').textContent = titleMap[tab] || 'ADMIN';
+        document.querySelectorAll('.admin-nav').forEach(b => {
+          const isAct = b.dataset.tab === tab;
+          b.className = isAct
+            ? 'admin-nav flex items-center justify-between gap-3 px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg text-left'
+            : 'admin-nav flex items-center justify-between gap-3 px-4 py-3 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body text-body-md text-left transition-colors';
+        });
+      });
+    });
+
+    const searchInput = document.getElementById('member-search');
+    const filterSelect = document.getElementById('member-filter');
+    function filterMembers() {
+      const q = (searchInput?.value || '').toLowerCase();
+      const st = filterSelect?.value || 'all';
+      document.querySelectorAll('.member-row').forEach(row => {
+        const matchName = row.dataset.name.includes(q);
+        const matchStatus = st === 'all' || row.dataset.status === st;
+        row.classList.toggle('hidden', !(matchName && matchStatus));
+      });
+    }
+    searchInput?.addEventListener('input', filterMembers);
+    filterSelect?.addEventListener('change', filterMembers);
+  </script>
+
+
+</body></html>

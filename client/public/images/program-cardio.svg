@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151715"/>
+      <stop offset="100%" stop-color="#101211"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#B9FF66" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#101211" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g stroke="#2C2E2C" stroke-width="1">
+    <path d="M0 150H800M0 225H800M0 300H800"/>
+  </g>
+  <path d="M120 240H240L280 170L330 295L385 135L445 275L495 190L540 240H680" stroke="#B9FF66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="385" cy="135" r="7" fill="#B9FF66"/>
+  <text x="48" y="405" fill="#A1A1A1" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="4">FITZONE • AEROBIC &amp; VO2 ZONE</text>
+</svg>

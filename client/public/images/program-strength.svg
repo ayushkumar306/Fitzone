@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151715"/>
+      <stop offset="55%" stop-color="#1B1D1B"/>
+      <stop offset="100%" stop-color="#101211"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#B9FF66" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#101211" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g stroke="#2C2E2C" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+  </g>
+  <g transform="translate(400 215)">
+    <rect x="-190" y="-6" width="380" height="12" rx="6" fill="#454746"/>
+    <rect x="-155" y="-56" width="22" height="112" rx="4" fill="#2F3130" stroke="#B9FF66" stroke-width="2"/>
+    <rect x="-128" y="-42" width="18" height="84" rx="4" fill="#232623" stroke="#454746" stroke-width="2"/>
+    <rect x="133" y="-56" width="22" height="112" rx="4" fill="#2F3130" stroke="#B9FF66" stroke-width="2"/>
+    <rect x="110" y="-42" width="18" height="84" rx="4" fill="#232623" stroke="#454746" stroke-width="2"/>
+    <rect x="-215" y="-14" width="20" height="28" rx="4" fill="#B9FF66"/>
+    <rect x="195" y="-14" width="20" height="28" rx="4" fill="#B9FF66"/>
+  </g>
+  <text x="48" y="405" fill="#A1A1A1" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="4">FITZONE • CALIBRATED BARBELL FLOOR</text>
+</svg>

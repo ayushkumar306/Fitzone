@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101211"/>
+      <stop offset="50%" stop-color="#1E221D"/>
+      <stop offset="100%" stop-color="#151715"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#B9FF66" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#101211" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g stroke="#2C2E2C" stroke-width="1">
+    <circle cx="400" cy="215" r="145"/>
+    <circle cx="400" cy="215" r="105" stroke-dasharray="8 8"/>
+  </g>
+  <path d="M400 135C368 135 348 162 348 188C348 228 380 265 400 295C420 265 452 228 452 188C452 162 432 135 400 135Z" fill="#1B1D1B" stroke="#B9FF66" stroke-width="3"/>
+  <path d="M410 175L388 214H406L394 252L424 206H405L410 175Z" fill="#B9FF66"/>
+  <text x="48" y="405" fill="#A1A1A1" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="4">FITZONE • METABOLIC CONDITIONING</text>
+</svg>

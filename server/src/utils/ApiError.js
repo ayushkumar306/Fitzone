@@ -1,0 +1,12 @@
+/**
+ * Custom operational HTTP error with status code and optional validation details.
+ */
+export default class ApiError extends Error {
+  constructor(statusCode, message, details = null) {
+    super(message);
+    this.statusCode = statusCode;
+    this.details = details;
+    this.isOperational = true;
+    Error.captureStackTrace(this, this.constructor);
+  }
+}

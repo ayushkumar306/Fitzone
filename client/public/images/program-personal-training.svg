@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151715"/>
+      <stop offset="60%" stop-color="#1E3700" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#101211"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="#101211"/>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#2C2E2C" stroke-width="1">
+    <path d="M100 75H700V345H100Z"/>
+  </g>
+  <circle cx="345" cy="175" r="34" fill="#1B1D1B" stroke="#B9FF66" stroke-width="3"/>
+  <path d="M295 275C295 245 317 225 345 225C373 225 395 245 395 275" stroke="#B9FF66" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="465" cy="185" r="28" fill="#1B1D1B" stroke="#F5F5F5" stroke-width="2.5"/>
+  <path d="M425 275C425 250 443 232 465 232C487 232 505 250 505 275" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="48" y="405" fill="#A1A1A1" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="4">FITZONE • 1-ON-1 COACHING</text>
+</svg>

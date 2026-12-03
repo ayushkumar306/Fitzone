@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101211"/>
+      <stop offset="100%" stop-color="#1B1D1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#2C2E2C" stroke-width="2">
+    <path d="M80 310L720 310"/>
+    <path d="M140 280L200 310M240 280L300 310M340 280L400 310M440 280L500 310M540 280L600 310M640 280L700 310"/>
+  </g>
+  <g transform="translate(300 130)">
+    <rect x="20" y="95" width="160" height="16" rx="4" fill="#2F3130" stroke="#B9FF66" stroke-width="2"/>
+    <path d="M50 95V25M150 95V25" stroke="#B9FF66" stroke-width="8" stroke-linecap="round"/>
+    <path d="M35 25H65M135 25H165" stroke="#F5F5F5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="48" y="405" fill="#A1A1A1" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="4">FITZONE • 30M SPRINT TURF &amp; RIG</text>
+</svg>
