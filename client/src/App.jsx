@@ -54,7 +54,7 @@ export default function App() {
             <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route
-              path="/dashboard"
+              path="/dashboard/*"
               element={
                 <ProtectedRoute>
                   <UserDashboardPage />
@@ -62,7 +62,7 @@ export default function App() {
               }
             />
             <Route
-              path="/admin"
+              path="/admin/*"
               element={
                 <AdminRoute>
                   <AdminDashboardPage />
